@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Teens AD CAETES</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 0;
+      background: #f0f2f5;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #4CAF50, #2e7d32);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    h2 {
+      margin-top: 0;
+      color: #4CAF50;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    input, select, textarea {
+      flex: 1 1 45%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #388e3c;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Administração - Teens AD CAETES</h1>
+    <p>Painel de Controle Moderno</p>
+  </header>
+
+  <div class="container">
+    <!-- Finanças -->
+    <div class="card">
+      <h2>💰 Finanças</h2>
+      <form id="financasForm">
+        <input type="date" id="dataFinanca" required>
+        <input type="text" id="descFinanca" placeholder="Descrição" required>
+        <input type="number" id="entrada" placeholder="Entrada R$">
+        <input type="number" id="saida" placeholder="Saída R$">
+        <button type="submit">Adicionar</button>
+      </form>
+      <table id="tabelaFinancas">
+        <tr><th>Data</th><th>Descrição</th><th>Entrada</th><th>Saída</th></tr>
+      </table>
+    </div>
+
+    <!-- Membros -->
+    <div class="card">
+      <h2>👥 Adolescentes</h2>
+      <form id="membrosForm">
+        <input type="text" id="nome" placeholder="Nome" required>
+        <input type="number" id="idade" placeholder="Idade" required>
+        <input type="text" id="congregacao" placeholder="Congregação" required>
+        <button type="submit">Cadastrar</button>
+      </form>
+      <table id="tabelaMembros">
+        <tr><th>Nome</th><th>Idade</th><th>Congregação</th></tr>
+      </table>
+    </div>
+
+    <!-- Camisas -->
+    <div class="card">
+      <h2>👕 Pedidos de Camisas</h2>
+      <form id="camisasForm">
+        <input type="text" id="nomeCamisa" placeholder="Nome" required>
+        <input type="text" id="congregacaoCamisa" placeholder="Congregação" required>
+        <select id="tamanho" required>
+          <option value="">Selecione o tamanho</option>
+          <option value="P">P</option>
+          <option value="M">M</option>
+          <option value="G">G</option>
+          <option value="GG">GG</option>
+        </select>
+        <select id="modelo" required>
+          <option value="">Selecione o modelo</option>
+          <option value="Baby Look">Baby Look</option>
+          <option value="Normal">Normal</option>
+          <option value="Oversized">Oversized</option>
+        </select>
+        <select id="cor" required>
+          <option value="">Selecione a cor</option>
+          <option value="OFF WHITE">OFF WHITE</option>
+          <option value="VERDE">VERDE</option>
+        </select>
+        <button type="submit">Registrar</button>
+      </form>
+      <table id="tabelaCamisas">
+        <tr><th>Nome</th><th>Congregação</th><th>Tamanho</th><th>Modelo</th><th>Cor</th></tr>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function addRow(tabelaId, valores) {
+      let tabela = document.getElementById(tabelaId);
+      let row = tabela.insertRow();
+      valores.forEach(v => {
+        let cell = row.insertCell();
+        cell.textContent = v;
+      });
+    }
+
+    // Finanças
+    document.getElementById("financasForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      addRow("tabelaFinancas", [
+        document.getElementById("dataFinanca").value,
+        document.getElementById("descFinanca").value,
+        document.getElementById("entrada").value || "-",
+        document.getElementById("saida").value || "-"
+      ]);
+      this.reset();
+    });
+
+    // Membros
+    document.getElementById("membrosForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      addRow("tabelaMembros", [
+        document.getElementById("nome").value,
+        document.getElementById("idade").value,
+        document.getElementById("congregacao").value
+      ]);
+      this.reset();
+    });
+
+    // Camisas
+    document.getElementById("camisasForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      addRow("tabelaCamisas", [
+        document.getElementById("nomeCamisa").value,
+        document.getElementById("congregacaoCamisa").value,
+        document.getElementById("tamanho").value,
+        document.getElementById("modelo").value,
+        document.getElementById("cor").value
+      ]);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
